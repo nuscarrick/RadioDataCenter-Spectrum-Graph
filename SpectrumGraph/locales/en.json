@@ -16,7 +16,6 @@
       "moveAboveSignalGraph": "Move Above Signal Graph",
       "moveSpectrumGraph": "Move spectrum graph above signal graph",
       "spectrumScanAppearsIncomplete": "Spectrum scan appears incomplete. Perform a manual rescan if needed.",
-      "newVersionAvailable": "There is a new version of Spectrum Graph available",
       "spectrumScanInvalid": "Spectrum scan appears invalid. Perform a manual scan if needed.",
       "spectrumScanLocked": "Scanning is currently locked by the administrator",
       "errorDuringInitialisation": "Error initialising graph. The server may need to be restarted.",

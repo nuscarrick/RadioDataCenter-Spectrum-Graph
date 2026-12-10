@@ -24,10 +24,6 @@ const SPECTRUM_COLOR_STYLE = 'DEFAULT';         // 'DEFAULT', 'ACCURATE_4', 'ACC
 
 const pluginVersion = '1.0';
 const pluginName = "Spectrum Graph";
-const pluginHomepageUrl = "https://github.com/nuscarrick/RadioDataCenter-Spectrum-Graph";
-const pluginUpdateUrl = "https://raw.githubusercontent.com/nuscarrick/RadioDataCenter-Spectrum-Graph/main/SpectrumGraph/pluginSpectrumGraph.js";
-const pluginSetupOnlyNotify = true;
-const CHECK_FOR_UPDATES = true;
 
 // const advanced settings variables
 const ANTENNA_SCAN_NOTICE_TIMEOUT_SECONDS = 10;                             // Outdated antenna notify display timeout
@@ -216,7 +212,6 @@ const DEFAULT_LANGUAGE = 'en';                                              // D
 // English here is only a fallback for webservers whose locales lack a key.
 const TEXT_KEYS = {
   spectrumGraph:             ['plugin.spectrumPlugin.spectrumGraph',                 'Spectrum Graph'],
-  newVersion:                ['plugin.spectrumPlugin.newVersionAvailable',           'There is a new version of Spectrum Graph available'],
   spectrumScanIncomplete:    ['plugin.spectrumPlugin.spectrumScanAppearsIncomplete', 'Spectrum scan appears incomplete. Perform a manual scan if needed.'],
   spectrumScanInvalid:       ['plugin.spectrumPlugin.spectrumScanInvalid',           'Spectrum scan appears invalid. Perform a manual scan if needed.'],
   spectrumScanLocked:        ['plugin.spectrumPlugin.spectrumScanLocked',            'Scanning is currently locked by the administrator'],
@@ -307,7 +302,6 @@ let sigOffset, xSigOffset, sigDesc, prevSignalText;
 let buttonTimeout;
 let buttonTimeoutLocally;
 let removeUpdateTextTimeout;
-let updateText;
 let wsSendSocket;
 let antennaScanInterval;
 let pendingMessage1;
@@ -1322,102 +1316,6 @@ async function setupSendSocket() {
     else if (window.socketPromise) window.socketPromise.then(setupSendSocket);
 })();
 
-// Function for update notification in /setup
-function checkUpdate(e,t,n,o,i){if(e&&"/setup"!==location.pathname)return;async function r(){try{const e=await fetch(i);if(!e.ok)throw new Error("["+n+"] update check HTTP error! status: "+e.status);const t=(await e.text()).split("\n");let o;if(t.length>2){const e=t.find(e=>e.includes("const pluginVersion =")||e.includes("const plugin_version ="));if(e){const t=e.match(/const\s+plugin[_vV]ersion\s*=\s*['"]([^'"]+)['"]/);t&&(o=t[1])}}return o||(o=t[0]),o}catch(e){return logError("Error fetching file:",e),null}}function a(e,t,n,o){if("/setup"===location.pathname){const i=document.getElementById("plugin-settings");if(i){const r=i.textContent.trim(),a=`<a href="${o}" target="_blank">[${n}] Update available: ${e} --> ${t}</a><br>`;"No plugin settings are available."===r?i.innerHTML=a:i.innerHTML+=" "+a}const r=document.querySelector(".wrapper-outer #navigation .sidenav-content .fa-puzzle-piece")||document.querySelector(".wrapper-outer .sidenav-content")||document.querySelector(".sidenav-content"),a=document.createElement("span");a.style.cssText="display:block;width:12px;height:12px;border-radius:50%;background:#FE0830;margin-left:82px;margin-top:-12px",r.appendChild(a)}}r().then(e=>{e&&e!==t&&(updateText=getTranslatedText('newVersion') || `There is a new version of Spectrum Graph available`,logInfo(updateText),a(t,e,n,o))})}CHECK_FOR_UPDATES&&checkUpdate(pluginSetupOnlyNotify,pluginVersion,pluginName,pluginHomepageUrl,pluginUpdateUrl);
-
-// // Function for update notification in /setup
-// function checkUpdate(setupOnly, pluginVersion, pluginName, urlUpdateLink, urlFetchLink) {
-//   if (setupOnly && window.location.pathname !== '/setup') return;
-
-//   // Function to check for updates
-//   async function fetchFirstLine() {
-//     const urlCheckForUpdate = urlFetchLink;
-
-//     try {
-//         const response = await fetch(urlCheckForUpdate);
-//         if (!response.ok) {
-//             throw new Error(`[${pluginName}] update check HTTP error! status: ${response.status}`);
-//         }
-
-//         const text = await response.text();
-//         const lines = text.split('\n');
-
-//         let version;
-
-//         if (lines.length > 2) {
-//             const versionLine = lines.find(line => line.includes("const pluginVersion =") || line.includes("const plugin_version ="));
-//             if (versionLine) {
-//                 const match = versionLine.match(/const\s+plugin[_vV]ersion\s*=\s*['"]([^'"]+)['"]/);
-//                 if (match) {
-//                     version = match[1];
-//                 }
-//             }
-//         }
-
-//         if (!version) {
-//             version = lines[0]; // Fallback to first line
-//         }
-
-//         return version;
-//     } catch (error) {
-//         logError(`Error fetching file:`, error);
-//         return null;
-//     }
-//   }
-
-//   // Check for updates
-//   fetchFirstLine().then(newVersion => {
-//     if (newVersion) {
-//         if (newVersion !== pluginVersion) {
-//             let updateConsoleText = t('plugin.newVersionAvailable');
-//             // Any custom code here
-//             updateText = updateConsoleText; // Spectrum Graph only
-//             logInfo(`${updateConsoleText}`);
-//             setupNotify(pluginVersion, newVersion, pluginName, urlUpdateLink);
-//         }
-//     }
-//   });
-
-//   function setupNotify(pluginVersion, newVersion, pluginName, urlUpdateLink) {
-//     if (window.location.pathname === '/setup') {
-//       const pluginSettings = document.getElementById('plugin-settings');
-//       if (pluginSettings) {
-//         const currentText = pluginSettings.textContent.trim();
-//         const newText = `<a href="${urlUpdateLink}" target="_blank">[${pluginName}] ${t('plugin.updateAvailable')}: ${pluginVersion} --> ${newVersion}</a><br>`;
-
-//         if (currentText === t('plugin.noPluginSettings')) {
-//           pluginSettings.innerHTML = newText;
-//         } else {
-//           pluginSettings.innerHTML += ' ' + newText;
-//         }
-//       }
-
-//       const updateIcon = document.querySelector('.wrapper-outer #navigation .sidenav-content .fa-puzzle-piece') || document.querySelector('.wrapper-outer .sidenav-content') || document.querySelector('.sidenav-content');
-
-//       const redDot = document.createElement('span');
-//       redDot.style.display = 'block';
-//       redDot.style.width = '12px';
-//       redDot.style.height = '12px';
-//       redDot.style.borderRadius = '50%';
-//       redDot.style.backgroundColor = '#FE0830' || 'var(--color-main-bright)'; // Prefer set colour over theme colour
-//       redDot.style.marginLeft = '82px';
-//       redDot.style.marginTop = '-12px';
-
-//       updateIcon.appendChild(redDot);
-//     }
-//   }
-// }
-
-// if (CHECK_FOR_UPDATES) {
-//   checkUpdate(
-//       pluginSetupOnlyNotify,  // Check only in /setup
-//       pluginVersion,          // Plugin version (string)
-//       pluginName,             // Plugin name
-//       pluginHomepageUrl,      // Update link URL
-//       pluginUpdateUrl,        // Update check URL
-//   );
-// }
-
 /* ==================================================
                     SIGNAL UNITS
    ================================================== */
@@ -1799,7 +1697,6 @@ function ScanButton(customRangesOnly, applyFade = true) {
         }
     }
     if (typeof initTooltips === 'function') initTooltips();
-    if (updateText) insertUpdateText(updateText);
 
     // Fade effect for buttons
     if (applyFade) {

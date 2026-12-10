@@ -16,7 +16,6 @@
       "moveAboveSignalGraph": "Sinyal Grafiğinin Üstüne Taşı",
       "moveSpectrumGraph": "Spektrum grafiğini sinyal grafiğinin üzerine taşıyın",
       "spectrumScanAppearsIncomplete": "Spektrum taraması eksik görünüyor. Gerekirse manuel olarak yeniden tarayın.",
-      "newVersionAvailable": "Spektrum Grafiğinin yeni bir sürümü mevcut",
       "spectrumScanInvalid": "Spektrum taraması geçersiz görünüyor. Gerekirse manuel tarama yapın.",
       "spectrumScanLocked": "Tarama şu anda yönetici tarafından kilitli",
       "errorDuringInitialisation": "Grafik başlatılırken hata oluştu. Sunucunun yeniden başlatılması gerekebilir.",
