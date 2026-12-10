@@ -26,8 +26,10 @@ const configFilePath = path.join(configFolderPath, 'SpectrumGraph.json');
 // File imports
 const config = require(rootDir + '/config.json');
 const { logInfo, logWarn, logError } = require(rootDir + '/server/console');
+const { internalHeaders } = require(rootDir + '/server/helpers/internalAuth');
 const datahandlerReceived = require(rootDir + '/server/datahandler'); // To grab signal strength data
 const endpointsRouter = require(rootDir + '/server/endpoints');
+const { clientIpFrom } = require(rootDir + '/server/helpers/clientIp');
 
 // Compatibility detection for hooks
 let pluginsApi = null;
@@ -187,11 +189,9 @@ function customRouter() {
         if (pluginHeader === 'SpectrumGraphPlugin') {
             // Fallback method to get IP address, less reliable
             if (!useHooks) {
-                ipAddress = normalizeIp(
-                    isInternalScan
-                        ? '127.0.0.1'
-                        : req.headers['x-forwarded-for']?.split(',')[0] || req.ip || req.connection.remoteAddress || '127.0.0.1'
-                );
+                // Same rule as the tuner (server/helpers/clientIp.js): reading the first X-Forwarded-For entry let a
+                // viewer pick its own IP.
+                ipAddress = normalizeIp(isInternalScan ? '127.0.0.1' : clientIpFrom(req));
 
                 clearTimeout(ipTimeout);
                 ipTimeout = setTimeout(() => { ipAddress = externalWsUrl; }, 5000);
@@ -587,7 +587,7 @@ function handlePluginConnection(ws, req) {
 async function TextWebSocket(messageData) {
     if (!textSocket || textSocket.readyState === WebSocket.CLOSED) {
         try {
-            textSocket = new WebSocket(`${externalWsUrl}/text`);
+            textSocket = new WebSocket(`${externalWsUrl}/text`, { headers: internalHeaders('spectrumgraph') });
 
             textSocket.onopen = () => {
                 // Spectrum Graph connected to WebSocket
@@ -634,7 +634,7 @@ async function TextWebSocket(messageData) {
 async function ExtraWebSocket() {
     if (!extraSocket || extraSocket.readyState === WebSocket.CLOSED) {
         try {
-            extraSocket = new WebSocket(`${externalWsUrl}/data_plugins`);
+            extraSocket = new WebSocket(`${externalWsUrl}/data_plugins`, { headers: internalHeaders('spectrumgraph') });
 
             extraSocket.onopen = () => {
                 // Spectrum Graph connected to '/data_plugins'

@@ -1,0 +1,28 @@
+{
+  "plugin": {
+    "spectrum": "Spectrum",
+    "showAllSpectrum": "All Spectrum",
+    "spectrumPlugin": {
+      "spectrumGraph": "Spectrum Graph",
+      "resolutionTooLowToDisplay": "Resolution too low to display",
+      "performManualSpectrumGraphScan": "Perform manual spectrum graph scan",
+      "performManualScan": "Perform Manual Scan",
+      "holdPeaks": "Hold Peaks",
+      "smoothGraphEdges": "Smooth Graph Edges",
+      "visuallySmoothGraphEdges": "Visually smooth graph edges",
+      "relativeFixedScale": "Relative/Fixed Scale",
+      "autoBaseline": "Auto Baseline",
+      "toggleRelativeOrFixedScale": "Toggle between relative or fixed scale",
+      "moveAboveSignalGraph": "Move Above Signal Graph",
+      "moveSpectrumGraph": "Move spectrum graph above signal graph",
+      "spectrumScanAppearsIncomplete": "Spectrum scan appears incomplete. Perform a manual rescan if needed.",
+      "newVersionAvailable": "There is a new version of Spectrum Graph available",
+      "spectrumScanInvalid": "Spectrum scan appears invalid. Perform a manual scan if needed.",
+      "spectrumScanLocked": "Scanning is currently locked by the administrator",
+      "errorDuringInitialisation": "Error initialising graph. The server may need to be restarted.",
+      "scanOlderThanXMinutes": "Scan older than {hours}h {minutes}m for {antennas}",
+      "scanning": "Scanning",
+      "noSignal": "Error receiving signal data"
+    }
+  }
+}
