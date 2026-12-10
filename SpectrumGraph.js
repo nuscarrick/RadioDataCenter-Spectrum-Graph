@@ -1,7 +1,7 @@
 // Plugin configuration, this is used in the administration when plugins are loaded
 var pluginConfig = {
     name: 'Spectrum Graph',
-    version: '1.0',
+    version: '1.1',
     author: 'RadioDataCenter',
     frontEndPath: 'SpectrumGraph/pluginSpectrumGraph.js'
 }

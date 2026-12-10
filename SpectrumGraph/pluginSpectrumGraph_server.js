@@ -1,5 +1,10 @@
 /*
-    Spectrum Graph v1.3.0 by AAD
+    Spectrum Graph plugin for FM-DX-Webserver (V1.1)
+
+    Author: RadioDataCenter
+    https://github.com/nuscarrick/RadioDataCenter-Spectrum-Graph
+
+    Based on Spectrum Graph v1.3.0 by AmateurAudioDude (MIT),
     https://github.com/AmateurAudioDude/FM-DX-Webserver-Plugin-Spectrum-Graph
 
     //// Server-side code ////

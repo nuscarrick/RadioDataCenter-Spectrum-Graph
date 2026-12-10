@@ -1,5 +1,10 @@
 /*
-    Spectrum Graph v1.3.0 by AAD
+    Spectrum Graph plugin for FM-DX-Webserver (V1.1)
+
+    Author: RadioDataCenter
+    https://github.com/nuscarrick/RadioDataCenter-Spectrum-Graph
+
+    Based on Spectrum Graph v1.3.0 by AmateurAudioDude (MIT),
     https://github.com/AmateurAudioDude/FM-DX-Webserver-Plugin-Spectrum-Graph
 */
 
@@ -22,7 +27,7 @@ const SPECTRUM_COLOR_STYLE = 'DEFAULT';         // 'DEFAULT', 'ACCURATE_4', 'ACC
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-const pluginVersion = '1.0';
+const pluginVersion = '1.1';
 const pluginName = "Spectrum Graph";
 
 // const advanced settings variables
