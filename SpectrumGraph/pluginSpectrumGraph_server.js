@@ -31,10 +31,23 @@ const configFilePath = path.join(configFolderPath, 'SpectrumGraph.json');
 // File imports
 const config = require(rootDir + '/config.json');
 const { logInfo, logWarn, logError } = require(rootDir + '/server/console');
-const { internalHeaders } = require(rootDir + '/server/helpers/internalAuth');
 const datahandlerReceived = require(rootDir + '/server/datahandler'); // To grab signal strength data
 const endpointsRouter = require(rootDir + '/server/endpoints');
-const { clientIpFrom } = require(rootDir + '/server/helpers/clientIp');
+
+// FMSCAN tuner core helpers. Tuner branches without them (main, release, the templates) still load the plugin:
+// internal sockets then go without the start-up secret (those cores don't ask for it), and the viewer IP is the
+// connection's own (Express req.ip), never a header the viewer can set.
+function optionalCoreHelper(name) {
+    try {
+        return require(rootDir + '/server/helpers/' + name);
+    } catch (error) {
+        if (error.code !== 'MODULE_NOT_FOUND') throw error;
+        return {};
+    }
+}
+const internalHeaders = optionalCoreHelper('internalAuth').internalHeaders || (() => ({}));
+const clientIpFrom = optionalCoreHelper('clientIp').clientIpFrom
+    || ((req) => req.ip || req.socket?.remoteAddress || '127.0.0.1');
 
 // Compatibility detection for hooks
 let pluginsApi = null;
