@@ -1,5 +1,13 @@
 # Spectrum Graph plugin for FM-DX Webserver
 
+> **RadioDataCenter version 1.1** for FMSCAN tuners, based on Spectrum Graph v1.3.0 by AmateurAudioDude (MIT).
+>
+> - Texts come from the tuner's locale files (`SpectrumGraph/locales/en.json`, `tr.json`); Turkish name "Frekans Spektrumu".
+> - The server part opens the tuner's internal `/text` and `/data_plugins` sockets with the tuner's start-up secret and uses the tuner's client-IP rule. It needs the FMSCAN tuner core (`server/helpers/internalAuth.js`, `server/helpers/clientIp.js`).
+> - No GitHub update check: the plugin talks only to its own tuner.
+>
+> The original instructions follow.
+
 This plugin scans the FM radio band in under 1.5 seconds, then displayed in a spectrum window.
 
 ![spectrum_graph](https://github.com/user-attachments/assets/1dc91573-ffb1-414e-a3de-cd204422a40c)
